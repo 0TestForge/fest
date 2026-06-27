@@ -97,7 +97,7 @@ export function HeroSection() {
           transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className="absolute bottom-[60px] left-1/2 w-[calc(100%-3rem)] md:w-full max-w-[680px] z-30"
         >
-          <div className="flex flex-col md:flex-row md:items-stretch bg-[#f7f6fd] rounded-[24px] md:rounded-t-[24px] md:rounded-b-none p-2 shadow-[0_8px_24px_rgba(107,122,144,0.12)] md:shadow-[0_-8px_24px_rgba(107,122,144,0.08)] relative">
+          <div className="flex flex-row items-stretch bg-[#f7f6fd] rounded-t-[24px] rounded-b-none p-2 shadow-[0_-8px_24px_rgba(107,122,144,0.08)] relative">
             {/* Left Curve Connection */}
             <svg className="absolute -left-[24px] bottom-0 w-[24px] h-[24px] pointer-events-none hidden md:block" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M24 0V24H0C13.2548 24 24 13.2548 24 0Z" fill="#f7f6fd" />
@@ -107,8 +107,8 @@ export function HeroSection() {
               <path d="M0 0V24H24C10.7452 24 0 13.2548 0 0Z" fill="#f7f6fd" />
             </svg>
 
-            {/* Date Field (Static Anytime) */}
-            <div className="flex-1 flex items-center gap-3 px-5 py-4 rounded-xl cursor-default">
+            {/* Date Field (Static Anytime) — hidden on mobile */}
+            <div className="hidden md:flex flex-1 items-center gap-3 px-5 py-4 rounded-xl cursor-default">
               <Calendar className="w-4 h-4 flex-shrink-0 text-[#534ab7]" />
               <div className="flex flex-col min-w-0 text-left">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#534ab7] leading-none mb-1">When</span>
@@ -118,13 +118,13 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* Divider */}
-            <div className="h-px w-full my-1 md:w-px md:h-auto md:self-stretch md:my-2.5 bg-[#cecbf6]" />
+            {/* Divider (after When) — hidden on mobile */}
+            <div className="hidden md:block w-px self-stretch my-2.5 bg-[#cecbf6]" />
 
             {/* Category Field */}
             <div
               ref={categoryRef}
-              className={`flex-1 flex items-center gap-3 px-5 py-4 cursor-pointer rounded-xl transition-colors duration-200 relative ${activeField === "category" ? "bg-[#f7f6fd]" : "hover:bg-[#f7f6fd]/60"}`}
+              className={`flex-1 flex items-center gap-2 md:gap-3 px-3 md:px-5 py-4 cursor-pointer rounded-xl transition-colors duration-200 relative ${activeField === "category" ? "bg-[#f7f6fd]" : "hover:bg-[#f7f6fd]/60"}`}
               onClick={() => {
                 setCategoryOpen(!categoryOpen);
                 setLocationOpen(false);
@@ -161,13 +161,13 @@ export function HeroSection() {
               )}
             </div>
 
-            {/* Divider */}
-            <div className="h-px w-full my-1 md:w-px md:h-auto md:self-stretch md:my-2.5 bg-[#cecbf6]" />
+            {/* Divider (between Venue and Location) */}
+            <div className="w-px self-stretch my-2.5 bg-[#cecbf6]" />
 
             {/* Location Field */}
             <div
               ref={locationRef}
-              className={`flex-1 flex items-center gap-3 px-5 py-4 cursor-pointer rounded-xl transition-colors duration-200 relative ${activeField === "location" ? "bg-[#f7f6fd]" : "hover:bg-[#f7f6fd]/60"}`}
+              className={`flex-1 flex items-center gap-2 md:gap-3 px-3 md:px-5 py-4 cursor-pointer rounded-xl transition-colors duration-200 relative ${activeField === "location" ? "bg-[#f7f6fd]" : "hover:bg-[#f7f6fd]/60"}`}
               onClick={() => {
                 setLocationOpen(!locationOpen);
                 setCategoryOpen(false);
@@ -209,10 +209,10 @@ export function HeroSection() {
             {/* Search Button */}
             <button
               onClick={handleSearch}
-              className="bg-[#26215c] hover:bg-black text-white rounded-xl px-6 py-4 font-semibold text-[14px] mt-1 md:mt-0 md:ml-1.5 flex items-center justify-center gap-2.5 cursor-pointer transition-colors duration-200 shadow-[0_4px_14px_rgba(0,0,0,0.15)]"
+              className="bg-[#26215c] hover:bg-black text-white rounded-xl px-4 md:px-6 py-4 font-semibold text-[14px] ml-1.5 flex items-center justify-center gap-2 md:gap-2.5 cursor-pointer transition-colors duration-200 shadow-[0_4px_14px_rgba(0,0,0,0.15)]"
             >
-              <Search className="w-[18px] h-[18px]" />
-              <span>Search</span>
+              <Search className="w-[18px] h-[18px] flex-shrink-0" />
+              <span className="hidden min-[400px]:inline">Search</span>
             </button>
           </div>
         </motion.div>
