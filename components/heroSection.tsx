@@ -97,7 +97,7 @@ export function HeroSection() {
           transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className="absolute bottom-[60px] left-1/2 w-[calc(100%-3rem)] md:w-full max-w-[680px] z-30"
         >
-          <div className="flex flex-col md:flex-row md:items-stretch bg-[#f7f6fd] rounded-t-[24px] rounded-b-none p-2 shadow-[0_-8px_24px_rgba(107,122,144,0.08)] relative">
+          <div className="flex flex-col md:flex-row md:items-stretch bg-[#f7f6fd] rounded-[24px] md:rounded-t-[24px] md:rounded-b-none p-2 shadow-[0_8px_24px_rgba(107,122,144,0.12)] md:shadow-[0_-8px_24px_rgba(107,122,144,0.08)] relative">
             {/* Left Curve Connection */}
             <svg className="absolute -left-[24px] bottom-0 w-[24px] h-[24px] pointer-events-none hidden md:block" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M24 0V24H0C13.2548 24 24 13.2548 24 0Z" fill="#f7f6fd" />
@@ -209,10 +209,10 @@ export function HeroSection() {
             {/* Search Button */}
             <button
               onClick={handleSearch}
-              className="bg-[#26215c] hover:bg-black text-white rounded-xl px-6 py-4 font-semibold text-[14px] ml-1.5 flex items-center gap-2.5 cursor-pointer transition-colors duration-200 shadow-[0_4px_14px_rgba(0,0,0,0.15)]"
+              className="bg-[#26215c] hover:bg-black text-white rounded-xl px-6 py-4 font-semibold text-[14px] mt-1 md:mt-0 md:ml-1.5 flex items-center justify-center gap-2.5 cursor-pointer transition-colors duration-200 shadow-[0_4px_14px_rgba(0,0,0,0.15)]"
             >
               <Search className="w-[18px] h-[18px]" />
-              <span className="hidden sm:inline">Search</span>
+              <span>Search</span>
             </button>
           </div>
         </motion.div>

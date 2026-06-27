@@ -86,7 +86,8 @@
 
 @media (max-width: 768px) {
   .fb-bar {
-    top: 60px;
+    /* Mobile header is shorter (~47px) than desktop, so stick flush beneath it */
+    top: 46px;
   }
 }
 
@@ -402,18 +403,11 @@ input[type="number"] {
     padding: 10px 16px;
   }
 
-  /* Horizontal scroll so pills keep a readable size instead of squishing */
+  /* Wrap pills onto multiple rows so all filters stay visible */
   .fb-bar__inner {
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    flex-wrap: wrap;
+    row-gap: 8px;
     gap: 8px;
-  }
-
-  .fb-bar__inner::-webkit-scrollbar {
-    display: none;
   }
 
   .fb-pill-wrap {
@@ -959,16 +953,17 @@ input[type="number"] {
   flex-shrink: 0;
   overflow: hidden;
   border-radius: 18px;
-  /* Strong, deep drop shadow on the image */
-  box-shadow: 0 26px 50px -14px rgba(0, 0, 0, 0.5), 0 14px 26px -10px rgba(0, 0, 0, 0.32);
+  /* No outer drop shadow — the shadow lives inside the image (see ::after) */
 }
 
-/* Dark gradient overlay matching houses cards */
+/* Dark gradient overlay + inset shadow so the shadow sits inside the image */
 .bc-card__image-section::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(to top, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.08) 40%, transparent 100%);
+  box-shadow: inset 0 0 30px 4px rgba(0, 0, 0, 0.4);
+  border-radius: inherit;
   pointer-events: none;
   z-index: 1;
   transition: opacity 0.4s ease;

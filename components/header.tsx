@@ -205,10 +205,10 @@ function NewHeader() {
           transition: "padding 250ms ease, background 250ms ease, box-shadow 250ms ease, border-color 250ms ease, backdrop-filter 250ms ease",
         }}
       >
-        <div className="w-full max-w-[1600px] min-[1700px]:max-w-[1800px] mx-auto px-6 md:px-12 grid grid-cols-3 items-center">
+        <div className="w-full max-w-[1600px] min-[1700px]:max-w-[1800px] mx-auto px-6 md:px-12 flex justify-between md:grid md:grid-cols-3 items-center">
 
           {/* Left: Links (Desktop only) */}
-          <div className="flex items-center justify-start">
+          <div className="hidden md:flex items-center justify-start">
             {!isMobile && (
               <nav className="hidden md:flex items-center gap-1 min-[1440px]:gap-1.5 bg-[#f7f6fd] rounded-[14px] px-1.5 py-1">
                 {[
@@ -278,8 +278,7 @@ function NewHeader() {
                     onClick={() => setAuthModalOpen(true)}
                     className="flex items-center justify-center whitespace-nowrap font-bold bg-[#26215c] text-white rounded-md px-3.5 md:px-5 py-2 text-[12px] md:text-[12.5px] shadow-[0_2px_8px_rgba(0,0,0,0.12)] hover:bg-black hover:shadow-[0_4px_14px_rgba(0,0,0,0.18)] hover:scale-[1.02] transition-all duration-300 cursor-pointer"
                   >
-                    <span className="md:hidden">Log In</span>
-                    <span className="hidden md:inline">Log In / Sign Up</span>
+                    Log In / Sign Up
                   </button>
                 </div>
               )
